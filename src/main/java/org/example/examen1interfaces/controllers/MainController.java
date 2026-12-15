@@ -4,6 +4,10 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.event.ActionEvent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -28,6 +32,8 @@ public class MainController implements Initializable {
     private TableColumn<Vehiculo, String> cTipo;
     @FXML
     private TableColumn<Vehiculo, String> cPropietario;
+    @FXML
+    private Button btnEliminar;
 
     private final TallerDatos datos;
     private FilteredList<Vehiculo> filtrados;
@@ -51,6 +57,27 @@ public class MainController implements Initializable {
 
         txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> filtrar());
         choiceTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
+
+        btnEliminar.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
+    }
+
+    @FXML
+    public void eliminar(ActionEvent actionEvent) {
+        Vehiculo vehiculo = table.getSelectionModel().getSelectedItem();
+        if (vehiculo == null) {
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.initOwner(table.getScene().getWindow());
+        alert.setTitle("Eliminar vehículo");
+        alert.setHeaderText("¿Eliminar el vehículo " + vehiculo.getMatricula() + "?");
+        alert.setContentText("Propietario: " + vehiculo.getPropietario() + "\nSe borrarán también sus reparaciones. Esta acción no se puede deshacer.");
+
+        if (alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            datos.bajaVehiculo(vehiculo);
+            table.getSelectionModel().clearSelection();
+        }
     }
 
     private void filtrar() {
