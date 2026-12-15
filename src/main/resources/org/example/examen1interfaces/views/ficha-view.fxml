@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -45,6 +47,15 @@
                         <Label text="Este vehículo no tiene reparaciones" />
                     </placeholder>
                 </TableView>
+                <Label styleClass="subtitulo" text="Nueva reparación" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <DatePicker fx:id="dateReparacion" editable="false" prefWidth="170.0" />
+                        <TextField fx:id="txtMotivo" promptText="Motivo, p. ej. Cambio de frenos" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtImporte" prefWidth="120.0" promptText="Importe €" />
+                        <Button mnemonicParsing="false" onAction="#anadirReparacion" styleClass="principal" text="Añadir reparación" />
+                    </children>
+                </HBox>
                 <HBox alignment="CENTER_RIGHT" spacing="10.0">
                     <children>
                         <Button cancelButton="true" mnemonicParsing="false" onAction="#cerrar" text="Cerrar" />
