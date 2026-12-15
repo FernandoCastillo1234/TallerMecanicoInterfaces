@@ -8,7 +8,9 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.collections.ListChangeListener;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -16,6 +18,7 @@ import org.example.examen1interfaces.data.TallerDatos;
 import org.example.examen1interfaces.models.Vehiculo;
 
 import java.net.URL;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
@@ -34,6 +37,14 @@ public class MainController implements Initializable {
     private TableColumn<Vehiculo, String> cPropietario;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Label lblTurismos;
+    @FXML
+    private Label lblFurgonetas;
+    @FXML
+    private Label lblMotos;
+    @FXML
+    private Label lblTotal;
 
     private final TallerDatos datos;
     private FilteredList<Vehiculo> filtrados;
@@ -59,6 +70,16 @@ public class MainController implements Initializable {
         choiceTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
 
         btnEliminar.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
+
+        actualizarResumen();
+        datos.getVehiculos().addListener((ListChangeListener<Vehiculo>) cambio -> actualizarResumen());
+    }
+
+    private void actualizarResumen() {
+        lblTurismos.setText(String.valueOf(datos.contarPorTipo(TallerDatos.TURISMO)));
+        lblFurgonetas.setText(String.valueOf(datos.contarPorTipo(TallerDatos.FURGONETA)));
+        lblMotos.setText(String.valueOf(datos.contarPorTipo(TallerDatos.MOTO)));
+        lblTotal.setText(String.format(Locale.forLanguageTag("es-ES"), "%,.2f €", datos.totalFacturado()));
     }
 
     @FXML

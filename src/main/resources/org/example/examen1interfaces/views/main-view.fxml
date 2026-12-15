@@ -44,6 +44,19 @@
                         <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
                     </children>
                 </HBox>
+                <HBox styleClass="resumen">
+                    <children>
+                        <Label styleClass="subtitulo" text="Resumen" />
+                        <Label text="Turismos:" />
+                        <Label fx:id="lblTurismos" styleClass="dato" />
+                        <Label text="Furgonetas:" />
+                        <Label fx:id="lblFurgonetas" styleClass="dato" />
+                        <Label text="Motos:" />
+                        <Label fx:id="lblMotos" styleClass="dato" />
+                        <Label text="Total facturado:" />
+                        <Label fx:id="lblTotal" styleClass="dato" />
+                    </children>
+                </HBox>
             </children>
         </VBox>
     </center>
