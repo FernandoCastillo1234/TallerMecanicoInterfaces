@@ -6,4 +6,5 @@ module org.example.examen1interfaces {
     exports org.example.examen1interfaces;
     exports org.example.examen1interfaces.models;
     exports org.example.examen1interfaces.data;
+    exports org.example.examen1interfaces.common;
 }
