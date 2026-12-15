@@ -1,0 +1,7 @@
+module org.example.examen1interfaces {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+    opens org.example.examen1interfaces to javafx.fxml;
+    exports org.example.examen1interfaces;
+}
