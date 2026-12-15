@@ -1,6 +1,7 @@
 package org.example.examen1interfaces.controllers;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -47,6 +48,10 @@ public class FichaController implements Initializable {
     @FXML
     private TableColumn<Reparacion, String> cImporte;
     @FXML
+    private Label lblNumReparaciones;
+    @FXML
+    private Label lblCosteTotal;
+    @FXML
     private DatePicker dateReparacion;
     @FXML
     private TextField txtMotivo;
@@ -79,7 +84,15 @@ public class FichaController implements Initializable {
             lblPropietario.setText(vehiculo.getPropietario());
             // la tabla muestra la ObservableList del propio vehículo, por eso la reparación nueva aparece sin recargar
             tableReparaciones.setItems(vehiculo.getReparaciones());
+
+            actualizarTotales();
+            vehiculo.getReparaciones().addListener((ListChangeListener<Reparacion>) cambio -> actualizarTotales());
         }
+    }
+
+    private void actualizarTotales() {
+        lblNumReparaciones.setText(String.valueOf(vehiculo.getReparaciones().size()));
+        lblCosteTotal.setText(String.format(ES, "%,.2f €", vehiculo.getCosteTotal()));
     }
 
     @FXML

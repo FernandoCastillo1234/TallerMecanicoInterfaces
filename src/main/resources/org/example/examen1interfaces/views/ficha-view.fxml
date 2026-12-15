@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="620.0" prefWidth="900.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examen1interfaces.controllers.FichaController">
+<BorderPane prefHeight="700.0" prefWidth="900.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examen1interfaces.controllers.FichaController">
     <top>
         <fx:include source="cabecera.fxml" />
     </top>
@@ -47,6 +47,14 @@
                         <Label text="Este vehículo no tiene reparaciones" />
                     </placeholder>
                 </TableView>
+                <HBox styleClass="resumen">
+                    <children>
+                        <Label text="Nº de reparaciones:" />
+                        <Label fx:id="lblNumReparaciones" styleClass="dato" />
+                        <Label text="Coste total:" />
+                        <Label fx:id="lblCosteTotal" styleClass="dato" />
+                    </children>
+                </HBox>
                 <Label styleClass="subtitulo" text="Nueva reparación" />
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
