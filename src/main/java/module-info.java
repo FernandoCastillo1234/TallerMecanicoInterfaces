@@ -4,4 +4,5 @@ module org.example.examen1interfaces {
 
     opens org.example.examen1interfaces to javafx.fxml;
     exports org.example.examen1interfaces;
+    exports org.example.examen1interfaces.models;
 }
