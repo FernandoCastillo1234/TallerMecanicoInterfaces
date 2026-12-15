@@ -14,6 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import org.example.examen1interfaces.common.AppContext;
 import org.example.examen1interfaces.common.SceneNavigator;
 import org.example.examen1interfaces.data.TallerDatos;
 import org.example.examen1interfaces.models.Vehiculo;
@@ -38,6 +39,8 @@ public class MainController implements Initializable {
     private TableColumn<Vehiculo, String> cPropietario;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Button btnFicha;
     @FXML
     private Label lblTurismos;
     @FXML
@@ -71,6 +74,13 @@ public class MainController implements Initializable {
         choiceTipo.valueProperty().addListener((observable, oldValue, newValue) -> filtrar());
 
         btnEliminar.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
+        btnFicha.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
+
+        table.setOnMouseClicked(evento -> {
+            if (evento.getClickCount() == 2 && table.getSelectionModel().getSelectedItem() != null) {
+                verFicha(null);
+            }
+        });
 
         actualizarResumen();
         datos.getVehiculos().addListener((ListChangeListener<Vehiculo>) cambio -> actualizarResumen());
@@ -86,6 +96,16 @@ public class MainController implements Initializable {
     @FXML
     public void nuevo(ActionEvent actionEvent) {
         SceneNavigator.navigateToInjection("alta-view.fxml", "Alta de vehículo");
+    }
+
+    @FXML
+    public void verFicha(ActionEvent actionEvent) {
+        Vehiculo vehiculo = table.getSelectionModel().getSelectedItem();
+        if (vehiculo == null) {
+            return;
+        }
+        AppContext.getInstance().put("vehiculo", vehiculo);
+        SceneNavigator.navigateToInjection("ficha-view.fxml", "Ficha de vehículo");
     }
 
     @FXML
