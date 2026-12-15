@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane prefHeight="620.0" prefWidth="900.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examen1interfaces.controllers.MainController">
@@ -14,6 +17,14 @@
         <VBox styleClass="contenido">
             <children>
                 <Label styleClass="titulo" text="Vehículos del taller" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Matrícula:" />
+                        <TextField fx:id="txtBuscar" prefWidth="220.0" promptText="Ej. 1234ABC" />
+                        <Label text="Tipo:" />
+                        <ChoiceBox fx:id="choiceTipo" prefWidth="160.0" />
+                    </children>
+                </HBox>
                 <TableView fx:id="table" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="cMatricula" text="Matrícula" />
@@ -24,7 +35,7 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
                     <placeholder>
-                        <Label text="No hay vehículos que mostrar" />
+                        <Label text="Ningún vehículo coincide con la búsqueda" />
                     </placeholder>
                 </TableView>
             </children>
