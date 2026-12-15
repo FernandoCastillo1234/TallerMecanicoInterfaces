@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="620.0" prefWidth="900.0" stylesheets="@../style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examen1interfaces.controllers.AltaController">
+    <top>
+        <fx:include source="cabecera.fxml" />
+    </top>
+    <center>
+        <VBox styleClass="contenido">
+            <children>
+                <Label styleClass="titulo" text="Alta de vehículo" />
+                <Label styleClass="subtitulo" text="Datos del vehículo" />
+                <GridPane hgap="15.0" vgap="14.0">
+                    <children>
+                        <Label text="Matrícula *" />
+                        <TextField fx:id="txtMatricula" prefWidth="300.0" promptText="1234ABC" GridPane.columnIndex="1" />
+                        <Label text="Tipo *" GridPane.rowIndex="1" />
+                        <ChoiceBox fx:id="choiceTipo" prefWidth="300.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Fecha de matriculación" GridPane.rowIndex="2" />
+                        <DatePicker fx:id="dateFecha" editable="false" prefWidth="300.0" promptText="Elige una fecha" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="Propietario *" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtPropietario" prefWidth="300.0" promptText="Nombre y apellidos" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label text="Teléfono" GridPane.rowIndex="4" />
+                        <TextField fx:id="txtTelefono" prefWidth="300.0" promptText="Solo números" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    </children>
+                </GridPane>
+                <Label text="* Campos obligatorios" />
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
+                        <Button defaultButton="true" mnemonicParsing="false" onAction="#guardar" styleClass="principal" text="Guardar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

@@ -14,6 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import org.example.examen1interfaces.common.SceneNavigator;
 import org.example.examen1interfaces.data.TallerDatos;
 import org.example.examen1interfaces.models.Vehiculo;
 
@@ -80,6 +81,11 @@ public class MainController implements Initializable {
         lblFurgonetas.setText(String.valueOf(datos.contarPorTipo(TallerDatos.FURGONETA)));
         lblMotos.setText(String.valueOf(datos.contarPorTipo(TallerDatos.MOTO)));
         lblTotal.setText(String.format(Locale.forLanguageTag("es-ES"), "%,.2f €", datos.totalFacturado()));
+    }
+
+    @FXML
+    public void nuevo(ActionEvent actionEvent) {
+        SceneNavigator.navigateToInjection("alta-view.fxml", "Alta de vehículo");
     }
 
     @FXML
