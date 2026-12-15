@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.examen1interfaces.TallerApp;
+import org.example.examen1interfaces.controllers.MainController;
 import org.example.examen1interfaces.data.TallerDatos;
 
 import java.io.IOException;
@@ -23,6 +24,8 @@ public class SceneNavigator {
 
         fxmlLoader.setControllerFactory(type -> {
             switch (fxml) {
+                case "main-view.fxml":
+                    return new MainController(datos);
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
         });

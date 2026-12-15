@@ -11,7 +11,7 @@ public class TallerApp extends Application {
     public void start(Stage stage) {
         stage.getIcons().add(new Image(TallerApp.class.getResourceAsStream("images/icono.png")));
         SceneNavigator.setStage(stage);
-        stage.setTitle("Taller AutoPlus");
+        SceneNavigator.navigateToInjection("main-view.fxml", "Vehículos");
         stage.show();
     }
 }
